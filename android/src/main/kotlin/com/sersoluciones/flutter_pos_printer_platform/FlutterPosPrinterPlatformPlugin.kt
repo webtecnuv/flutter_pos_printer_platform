@@ -177,8 +177,13 @@ class FlutterPosPrinterPlatformPlugin : FlutterPlugin, MethodCallHandler, Plugin
         messageChannel = null
         messageUSBChannel = null
 
-        bluetoothService.setHandler(null)
-        adapter.setHandler(null)
+        if (::bluetoothService.isInitialized) {
+            bluetoothService.setHandler(null)
+        }   
+        
+        if (::adapter.isInitialized) {
+            adapter.setHandler(null)
+        }        
     }
 
     override fun onAttachedToActivity(binding: ActivityPluginBinding) {
